@@ -7,6 +7,9 @@ const contact = {
   email: "info@k-w-sanitaer.de",
 };
 
+const siteBase = new URL(".", document.currentScript?.src || window.location.href);
+const siteUrl = (path) => new URL(path, siteBase).href;
+
 const nav = [
   ["wasser", "Wasser", "wasser.html"],
   ["sanitaer", "Sanitär", "sanitaer.html"],
@@ -124,10 +127,10 @@ const pages = {
 };
 
 function header(page) {
-  const items = nav.map(([key, label, href]) => `<a class="${page === key ? "active" : ""}" href="${href}">${label}</a>`).join("");
+  const items = nav.map(([key, label, href]) => `<a class="${page === key ? "active" : ""}" href="${siteUrl(href)}">${label}</a>`).join("");
   return `<header class="site-header">
-    <a class="brand" href="index.html" aria-label="K + W Startseite">
-      <img class="brand-logo" src="assets/logo-kw.png" alt="K + W Logo">
+    <a class="brand" href="${siteUrl("index.html")}" aria-label="K + W Startseite">
+      <img class="brand-logo" src="${siteUrl("assets/logo-kw.png")}" alt="K + W Logo">
       <span><strong>Heizung & Sanitär</strong><small>Dülmen</small></span>
     </a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menü</button>
@@ -144,7 +147,7 @@ function footer() {
         <p>Rufen Sie an oder schreiben Sie eine E-Mail. Auch außerhalb der Geschäftszeit ist die Rufnummer auf ein Notruftelefon geschaltet.</p>
       </div>
       <div class="contact-panel">
-        <img class="footer-logo" src="assets/logo-kw.png" alt="K + W Logo">
+        <img class="footer-logo" src="${siteUrl("assets/logo-kw.png")}" alt="K + W Logo">
         <strong>${contact.company}</strong>
         <span>${contact.address}</span>
         <a href="${contact.phoneHref}">${contact.phoneLabel}</a>
@@ -159,7 +162,7 @@ function footer() {
 function homePage() {
   const serviceCards = ["wasser", "sanitaer", "waerme", "klima", "smarthome", "wartung"].map((key) => {
     const page = pages[key];
-    return `<a class="service-card" href="${key}.html">
+    return `<a class="service-card" href="${siteUrl(`${key}.html`)}">
       <span>${page.eyebrow}</span>
       <h3>${page.title}</h3>
       <p>${page.intro}</p>
@@ -169,13 +172,13 @@ function homePage() {
   return `${header("home")}
     <main>
       <section class="hero">
-        <img src="assets/service-technology.png" alt="Modernes Bad mit Haustechnik-Service">
+        <img src="${siteUrl("assets/service-technology.png")}" alt="Modernes Bad mit Haustechnik-Service">
         <div class="hero-copy">
           <p class="eyebrow">Seit über 30 Jahren in Dülmen</p>
           <h1>Haustechnik, die sich gut anfühlt und verlässlich funktioniert.</h1>
           <p>K + W ist Ihr Ansprechpartner für Sanitär, Heizung, erneuerbare Energien, Solaranlagen, Wasser, Klima, Smart Home und Wartung.</p>
           <div class="actions">
-            <a class="button primary" href="kontakt.html">Projekt anfragen</a>
+            <a class="button primary" href="${siteUrl("kontakt.html")}">Projekt anfragen</a>
             <a class="button secondary" href="${contact.phoneHref}">${contact.phoneLabel}</a>
           </div>
         </div>
@@ -183,7 +186,7 @@ function homePage() {
       <section class="notice">
         <strong>Wir stellen ein.</strong>
         <span>Aktuelle Ausschreibungen für Festanstellung und Ausbildung finden Sie im Karrierebereich.</span>
-        <a href="karriere.html">Offene Stellen ansehen</a>
+        <a href="${siteUrl("karriere.html")}">Offene Stellen ansehen</a>
       </section>
       <section class="intro-section">
         <div>
@@ -194,7 +197,7 @@ function homePage() {
       </section>
       <section class="service-grid">${serviceCards}</section>
       <section class="split">
-        <img src="assets/hero-bath-heating.png" alt="Moderne Heiztechnik in einem Technikraum">
+        <img src="${siteUrl("assets/hero-bath-heating.png")}" alt="Moderne Heiztechnik in einem Technikraum">
         <div>
           <p class="eyebrow">Beratung mit Weitblick</p>
           <h2>Technik passend zu heute und zu den nächsten Jahren.</h2>
@@ -209,10 +212,10 @@ function homePage() {
       <section class="partners">
         <p class="eyebrow">Starke Partner</p>
         <div class="partner-logos">
-          <a href="https://www.junkers.com" target="_blank" rel="noreferrer"><img src="assets/partners/junkers-logo.jpg" alt="Junkers"></a>
-          <a href="https://www.buderus.de" target="_blank" rel="noreferrer"><img src="assets/partners/buderus-logo.jpg" alt="Buderus"></a>
-          <a href="https://www.vaillant.de" target="_blank" rel="noreferrer"><img src="assets/partners/vaillant-logo.jpg" alt="Vaillant"></a>
-          <a href="https://www.viessmann.de/" target="_blank" rel="noreferrer"><img src="assets/partners/viessmann-logo.png" alt="Viessmann"></a>
+          <a href="https://www.junkers.com" target="_blank" rel="noreferrer"><img src="${siteUrl("assets/partners/junkers-logo.jpg")}" alt="Junkers"></a>
+          <a href="https://www.buderus.de" target="_blank" rel="noreferrer"><img src="${siteUrl("assets/partners/buderus-logo.jpg")}" alt="Buderus"></a>
+          <a href="https://www.vaillant.de" target="_blank" rel="noreferrer"><img src="${siteUrl("assets/partners/vaillant-logo.jpg")}" alt="Vaillant"></a>
+          <a href="https://www.viessmann.de/" target="_blank" rel="noreferrer"><img src="${siteUrl("assets/partners/viessmann-logo.png")}" alt="Viessmann"></a>
           <span>und viele weitere</span>
         </div>
       </section>
@@ -249,7 +252,7 @@ function detailPage(key) {
           <h1>${page.title}</h1>
           <p>${page.intro}</p>
           <div class="actions">
-            <a class="button primary" href="kontakt.html">Beratung anfragen</a>
+            <a class="button primary" href="${siteUrl("kontakt.html")}">Beratung anfragen</a>
             <a class="button secondary" href="${contact.phoneHref}">Anrufen</a>
           </div>
         </div>
@@ -262,7 +265,7 @@ function detailPage(key) {
           <p class="eyebrow">Direktkontakt</p>
           <h2>Wir beraten Sie gern.</h2>
         </div>
-        <a class="button primary" href="kontakt.html">Kontakt aufnehmen</a>
+        <a class="button primary" href="${siteUrl("kontakt.html")}">Kontakt aufnehmen</a>
       </section>
     </main>
     ${footer()}`;
